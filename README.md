@@ -32,11 +32,11 @@ Everything except web search works with no setup. To turn on web search, set one
 - **Linked Vercel project:** run `vercel link`, then `vercel env pull`.
 - **Any other host:** set `AI_GATEWAY_API_KEY` in `.env.local`.
 
-The Vercel team must have AI Gateway credit available.
+The Vercel team needs a card on file for AI Gateway, even to use its free credit. A lookup with the default model cost about $0.007 in testing.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `LOOKUP_MODEL` | `anthropic/claude-haiku-5.5` | Any AI Gateway model that supports tools |
+| `LOOKUP_MODEL` | `openai/gpt-5-mini` | Any AI Gateway model that supports tools. The default works on the free tier |
 | `LOOKUP_HOURLY_LIMIT` | `15` | Web searches per visitor per hour |
 | `LOOKUP_DAILY_LIMIT` | `150` | Web searches per day across all visitors |
 
