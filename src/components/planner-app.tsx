@@ -19,10 +19,10 @@ const STATUS: Record<Plan["status"], string> = {
 
 function exampleDevices(): Device[] {
   const specs: Specs[] = [
-    ...["OptiPlex 7050", "ThinkPad T430", "Raspberry Pi 4", "Netgear R7000"].map((m) => searchCatalog(m)[0]),
+    ...["OptiPlex 7050", "ThinkPad T430", "Raspberry Pi 4", "Netgear R7000"].map((m) => searchCatalog(m).matches[0]),
     { ...emptySpecs("Old iPad", "tablet"), idleWatts: 3 },
   ];
-  return specs.map((s) => ({ ...s, id: crypto.randomUUID(), serial: "", working: true, specSource: "catalog", sources: [] }));
+  return specs.map((s) => ({ ...s, id: crypto.randomUUID(), serial: "", working: true, specSource: "catalog" }));
 }
 
 /** Brings a panel into view after it updates, if it starts outside the window. */

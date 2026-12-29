@@ -53,23 +53,9 @@ export const deviceSchema = specsSchema.extend({
   id: z.string(),
   serial: z.string(),
   working: z.boolean(),
-  specSource: z.enum(["catalog", "web", "manual"]),
-  sources: z.array(z.object({ title: z.string(), url: z.string() })),
+  specSource: z.enum(["catalog", "device", "chat", "manual", "web"]),
 });
 export type Device = z.infer<typeof deviceSchema>;
-
-export const lookupRequestSchema = z.object({
-  model: z.string().trim().min(2).max(100),
-  maker: z.string().max(40).nullable(),
-  years: z.array(z.number().int().min(1990).max(2100)).max(4),
-});
-
-export type LookupResponse = {
-  specs: Specs;
-  confidence: "high" | "medium" | "low";
-  note: string;
-  sources: Device["sources"];
-};
 
 export function emptySpecs(name = "", kind: Kind = "desktop"): Specs {
   return {

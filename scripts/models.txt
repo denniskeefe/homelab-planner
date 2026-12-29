@@ -1,0 +1,97 @@
+Dell Latitude E7250
+HP Pavilion dv6
+Apple iMac 21.5-inch 2015
+Intel NUC DN2820FYKH
+Intel NUC D54250WYK
+Orange Pi 5
+Rock Pi 4
+Synology DS214play
+Synology DS416play
+Synology DS418play
+Synology DS1515+
+QNAP TS-231P
+QNAP TS-453Be
+WD My Cloud EX2 Ultra
+Linksys EA7500
+Netgear R6700
+Netgear WNDR3700
+Dell OptiPlex 755
+Dell Inspiron 3847
+Dell XPS 8700
+Dell Precision T5600
+Dell Precision T7600
+Dell Latitude D630
+Dell Latitude 3380
+Dell Precision 5510
+Dell PowerEdge R410
+Dell PowerEdge R420
+Dell PowerEdge R510
+Dell PowerEdge T320
+HP Compaq 8000 Elite
+HP EliteDesk 705 G4
+HP Z620
+HP Z640
+HP Z800
+HP ProBook 4530s
+HP Pavilion dv7
+HP Envy x360 15
+HP Stream 11
+HP Chromebook 14
+HP t640 Thin Client
+HP t730 Thin Client
+HP ProLiant DL360 G7
+HP ProLiant DL360p Gen8
+HP ProLiant DL360 Gen9
+HP ProLiant DL380 Gen9
+HP ProLiant ML350p Gen8
+HP ProLiant MicroServer N54L
+Lenovo ThinkCentre M58p
+Lenovo ThinkStation P300
+Lenovo ThinkStation P310
+Lenovo ThinkStation P500
+Lenovo ThinkStation P520
+Lenovo ThinkPad T61
+Lenovo ThinkPad T400
+Lenovo ThinkPad W540
+Lenovo ThinkPad X201
+Lenovo ThinkPad E580
+Lenovo ThinkPad 11e
+Lenovo IdeaPad Y510p
+Lenovo Yoga 2 Pro
+Acer Aspire One D270
+Acer Chromebook C720
+Acer Nitro 5 AN515-51
+Asus VivoBook S15 S510UA
+Asus ZenBook UX305
+Asus ROG G751JT
+Asus Eee PC 1005HA
+Asus Chromebook Flip C302
+Toshiba Satellite P55
+Toshiba Portege R930
+Sony VAIO VPCEB
+Samsung Series 9 NP900X3C
+Samsung Chromebook 3
+MSI GS63VR
+Microsoft Surface Laptop 1
+Microsoft Surface Go
+Apple MacBook 12-inch 2015
+Apple MacBook 12-inch 2017
+Apple iMac 21.5-inch 2011
+Apple Mac mini 2010
+Apple Mac Pro 2010
+Intel NUC6i7KYK
+Zotac ZBOX CI323 Nano
+Odroid HC2
+Synology DS213j
+Synology DS412+
+Synology DS413j
+Synology DS1512+
+Synology DS1815+
+WD My Cloud Home
+Netgear ReadyNAS 104
+Buffalo LinkStation 220
+Linksys E3000
+Asus RT-AC88U
+TP-Link Archer C9
+GL.iNet GL-MT300N-V2
+D-Link DIR-615

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { idleWatts, planToMarkdown, yearlyCost, type Family, type Plan } from "@/lib/planner";
+import { CopyButton } from "./copy-button";
 
 const port = (family: Family) => ({ "--port": `var(--${family})` }) as CSSProperties;
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -18,7 +19,7 @@ export function PlanView({ plan, cents, onCents }: { plan: Plan; cents: number; 
           <h3 className="text-2xl font-bold">{scenario.title}</h3>
           <p className="mt-1 max-w-[60ch] text-muted">{scenario.pitch}</p>
         </div>
-        <CopyButton key={scenario.id} text={planToMarkdown(plan)} />
+        <CopyButton key={scenario.id} text={planToMarkdown(plan)} label="Copy plan" />
       </div>
 
       {needed.length > 0 && (
@@ -110,20 +111,5 @@ export function PlanView({ plan, cents, onCents }: { plan: Plan; cents: number; 
         </div>
       </div>
     </article>
-  );
-}
-
-function CopyButton({ text }: { text: string }) {
-  const [label, setLabel] = useState("Copy plan");
-  return (
-    <button type="button" className="btn" aria-live="polite" onClick={async () => {
-      try {
-        await navigator.clipboard.writeText(text);
-        setLabel("Copied");
-      } catch {
-        setLabel("Couldn't copy");
-      }
-      setTimeout(() => setLabel("Copy plan"), 2000);
-    }}>{label}</button>
   );
 }
