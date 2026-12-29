@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Job colors follow the PC 99 port color code: blue VGA, burgundy parallel,
+   green mouse, orange speaker, purple keyboard. */
+:root {
+  color-scheme: light dark;
+  --case: light-dark(#dfe2e0, #1b1f22);
+  --panel: light-dark(#f4f5f4, #252a2e);
+  --field: light-dark(#ffffff, #1b1f22);
+  --ink: light-dark(#1e2327, #e8ebea);
+  --muted: light-dark(#535c62, #a5afb3);
+  --line: light-dark(#bcc2c1, #41494e);
+  --control: light-dark(#7a8488, #75828a);
+  --action: light-dark(#1f4fbf, #8fb0ff);
+  --on-action: light-dark(#ffffff, #14203d);
+  --compute: light-dark(#1f4fbf, #7da2ff);
+  --storage: light-dark(#962b4c, #ee86a5);
+  --network: light-dark(#1d7544, #6fcf97);
+  --home: light-dark(#a64b00, #f5a35c);
+  --backup: light-dark(#6a3d9e, #c09af0);
+}
+
+@theme inline {
+  --color-case: var(--case);
+  --color-panel: var(--panel);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-danger: var(--storage);
+  --font-sans: var(--font-archivo), sans-serif;
+  --font-mono: var(--font-spline), monospace;
+}
+
+@layer base {
+  body { background: var(--case); color: var(--ink); font-family: var(--font-archivo), sans-serif; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1, h2 { font-stretch: 118%; }
+  button, select, summary, label:has(input[type="checkbox"]) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-md border border-control bg-panel px-4 font-semibold disabled:cursor-not-allowed disabled:opacity-55; }
+  .btn:not(:disabled):hover { border-color: var(--ink); }
+  .btn-primary { @apply border-action bg-action text-on-action; }
+  .btn-text { @apply min-h-11 font-semibold text-action underline underline-offset-4 sm:min-h-8; }
+  .field { @apply min-h-11 w-full rounded-md border border-control bg-field px-3 text-base text-ink; }
+}
