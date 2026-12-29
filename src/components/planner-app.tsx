@@ -9,6 +9,8 @@ import { emptySpecs, KINDS, type Device, type Specs } from "@/lib/types";
 import { DeviceForm } from "./device-form";
 import { PlanView } from "./plan-view";
 
+const DEFAULT_CENTS = 17;
+
 const STATUS: Record<Plan["status"], string> = {
   ready: "Ready to build",
   close: "Almost there",
@@ -39,8 +41,9 @@ export function PlannerApp() {
   const [editing, setEditing] = useState<Device | null>(null);
   const [formKey, setFormKey] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
-  const [cents, setCents] = useState(17);
-  const [removed, setRemoved] = useState<{ device: Device; index: number } | null>(null);
+  const [cents, setCents] = useState(DEFAULT_CENTS);
+  /** The list as it was before the last removal, so it can be undone. */
+  const [undo, setUndo] = useState<{ message: string; devices: Device[] } | null>(null);
 
   const plans = useMemo(() => buildPlans(devices), [devices]);
   const plan = plans.find((p) => p.scenario.id === selected) ?? plans[0];
@@ -53,13 +56,27 @@ export function PlannerApp() {
 
   function save(device: Device) {
     setDevices((all) => (all.some((d) => d.id === device.id) ? all.map((d) => (d.id === device.id ? device : d)) : [...all, device]));
+    setUndo(null);
     closeForm();
   }
 
   function remove(device: Device) {
-    setRemoved({ device, index: devices.indexOf(device) });
+    setUndo({ message: `Removed ${device.name}.`, devices });
     setDevices((all) => all.filter((d) => d.id !== device.id));
     if (editing?.id === device.id) closeForm();
+  }
+
+  function startOver() {
+    setUndo({ message: "Cleared your devices.", devices });
+    setDevices(() => []);
+    setSelected(null);
+    setCents(DEFAULT_CENTS);
+    closeForm();
+  }
+
+  function restore() {
+    if (undo) setDevices(() => undo.devices);
+    setUndo(null);
   }
 
   return (
@@ -73,9 +90,12 @@ export function PlannerApp() {
 
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
         <section aria-labelledby="devices-heading" className="grid gap-4">
-          <h2 id="devices-heading" className="text-xl font-bold">
-            Your devices{devices.length > 0 && <span className="font-normal text-muted"> ({devices.length})</span>}
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-x-4">
+            <h2 id="devices-heading" className="text-xl font-bold">
+              Your devices{devices.length > 0 && <span className="font-normal text-muted"> ({devices.length})</span>}
+            </h2>
+            {devices.length > 0 && <button type="button" className="btn-text text-sm" onClick={startOver}>Start over</button>}
+          </div>
 
           {devices.length > 0 && (
             <ul className="divide-y divide-line rounded-lg border border-line bg-panel">
@@ -94,13 +114,10 @@ export function PlannerApp() {
           )}
 
           <div role="status">
-            {removed && (
+            {undo && (
               <p className="text-sm">
-                Removed {removed.device.name}.{" "}
-                <button type="button" className="btn-text" onClick={() => {
-                  setDevices((all) => all.toSpliced(removed.index, 0, removed.device));
-                  setRemoved(null);
-                }}>Undo</button>
+                {undo.message}{" "}
+                <button type="button" className="btn-text" onClick={restore}>Undo</button>
               </p>
             )}
           </div>
@@ -117,7 +134,7 @@ export function PlannerApp() {
             <div className="mt-4 rounded-lg border border-dashed border-control p-6 sm:p-10">
               <p className="text-lg font-semibold">Add your first device to see your options.</p>
               <p className="mt-1 max-w-[52ch] text-muted">Laptops, desktops, routers, tablets, phones and external drives all count. Or start with a sample closet of five devices.</p>
-              <button type="button" className="btn mt-4" onClick={() => setDevices(exampleDevices)}>Try the sample closet</button>
+              <button type="button" className="btn mt-4" onClick={() => { setDevices(exampleDevices); setUndo(null); }}>Try the sample closet</button>
             </div>
           ) : (
             <>
